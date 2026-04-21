@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thunder TikTok ADS · Pro Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { background:#f5f7fb; }
+    .panel { background:#fff; border:1px solid rgba(15,23,42,.08); box-shadow:0 8px 30px rgba(15,23,42,.05); border-radius:20px; }
+    .soft { background:linear-gradient(180deg,#fff,#fafbff); }
+    .title { color:#334155; }
+    .sub { color:#64748b; }
+    .badge { display:inline-flex; align-items:center; gap:.35rem; padding:.28rem .7rem; border-radius:999px; font-size:.72rem; font-weight:600; border:1px solid rgba(15,23,42,.08); color:#334155; background:#f8fafc; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:14px; padding:.78rem 1rem; font-weight:700; transition:.18s ease; }
+    .btn-dark { background:#0f172a; color:#fff; }
+    .btn-dark:hover { background:#111c33; }
+    .btn-light { background:#fff; color:#0f172a; border:1px solid rgba(15,23,42,.08); }
+    .btn-light:hover { background:#f8fafc; }
+    .btn-red { background:#dc2626; color:#fff; }
+    .btn-red:hover { background:#b91c1c; }
+    .input, .textarea, .select {
+      width:100%; border:1px solid rgba(15,23,42,.08); background:#fff; border-radius:14px; padding:.82rem .95rem; color:#0f172a;
+      outline:none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color:#94a3b8; box-shadow:0 0 0 4px rgba(148,163,184,.15); }
+    .switch { width:46px; height:26px; background:#e2e8f0; border-radius:999px; position:relative; cursor:pointer; flex-shrink:0; }
+    .switch::after { content:""; width:22px; height:22px; border-radius:999px; background:#fff; position:absolute; top:2px; left:2px; box-shadow:0 1px 5px rgba(0,0,0,.15); transition:.18s ease; }
+    .switch.on { background:#0f172a; }
+    .switch.on::after { transform:translateX(20px); }
+    .stat-num { color:#0f172a; font-size:1.7rem; font-weight:800; letter-spacing:-.02em; }
+    .status-dot { width:10px; height:10px; border-radius:999px; display:inline-block; }
+    .ready { background:#94a3b8; }
+    .running { background:#f59e0b; }
+    .done { background:#10b981; }
+    .event-card.active { border-color:#0f172a; background:#f8fafc; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:.85rem 1rem; border-bottom:1px solid rgba(15,23,42,.06); }
+    th { color:#64748b; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+    td { color:#334155; font-size:.92rem; }
+    .nav-item { display:flex; align-items:center; gap:.7rem; padding:.8rem .95rem; border-radius:14px; color:#475569; font-weight:600; }
+    .nav-item.active { background:#0f172a; color:#fff; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-700">
+  <div class="min-h-screen grid grid-cols-1 xl:grid-cols-[270px_1fr]">
+    <!-- Sidebar -->
+    <aside class="bg-white border-r border-slate-200/70 px-5 py-5 xl:py-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-extrabold">T</div>
+        <div>
+          <div class="text-xs uppercase tracking-[0.24em] text-slate-400">TikTok Only</div>
+          <div class="text-lg font-extrabold text-slate-800">Thunder TikTok ADS</div>
+        </div>
+      </div>
+
+      <nav class="space-y-2">
+        <a class="nav-item active" href="#overview">总览</a>
+        <a class="nav-item" href="#pixel">Pixel 配置</a>
+        <a class="nav-item" href="#events">事件设置</a>
+        <a class="nav-item" href="#control">执行控制</a>
+        <a class="nav-item" href="#logs">实时日志</a>
+        <a class="nav-item" href="#history">历史记录</a>
+      </nav>
+
+      <div class="mt-8 panel p-4 soft">
+        <div class="text-sm font-bold title mb-2">状态</div>
+        <div class="flex items-center gap-2 mb-3"><span id="globalStatusDot" class="status-dot ready"></span><span id="globalStatusText" class="text-sm font-semibold">Ready</span></div>
+        <div class="text-xs sub leading-6">当前版本只显示 TikTok 相关功能，不混入 Facebook/其他平台，方便你后面单独扩展。</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="p-4 md:p-6 xl:p-7 space-y-6">
+      <!-- Header -->
+      <section id="overview" class="panel p-5 md:p-6 soft">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="badge">Pro Dashboard A</span>
+              <span class="badge">TikTok Pixel Events</span>
+              <span class="badge">Batch Activation</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold title tracking-tight">TikTok 专属事件激活后台</h1>
+            <p class="sub mt-2 max-w-3xl">基于你原本后台的结构重做成更专业的 SaaS 风格：只保留 TikTok，保留批量激活思路，强化 Pixel 配置、事件设置、执行控制和日志反馈。</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button id="btnQuickTest" class="btn btn-light">快速测试</button>
+            <button id="btnStartTop" class="btn btn-dark">开始激活</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-4">
+        <div class="panel p-5">
+          <div class="sub text-sm mb-2">Total Pixel</div>
+          <div id="statPixels" class="stat-num">0</div>
+          <div class="text-xs sub mt-2">输入框内识别到的 Pixel 数量</div>
+        </div>
+        <div class="panel p-5">
+          <div class="sub text-sm mb-2">Pixel Aktif</div>
+          <div id="statActive" class="stat-num">0</div>
+          <div class="text-xs sub mt-2">当前执行轮次中已进入激活流程</div>
+        </div>
+        <div class="panel p-5">
+          <div class="sub text-sm mb-2">Event Terkirim</div>
+          <div id="statSent" class="stat-num">0</div>
+          <div class="text-xs sub mt-2">已发送的 TikTok 事件总数</div>
+        </div>
+        <div class="panel p-5">
+          <div class="sub text-sm mb-2">Success Rate</div>
+          <div id="statRate" class="stat-num">0%</div>
+          <div class="text-xs sub mt-2">按日志成功/总尝试粗略估算</div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 2xl:grid-cols-[1.15fr_.95fr] gap-6">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <!-- Pixel Config -->
+          <section id="pixel" class="panel p-5 md:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold title">Pixel 配置</h2>
+                <p class="text-sm sub mt-1">支持多个 TikTok Pixel ID、链接批量输入、自动识别和并行处理。</p>
+              </div>
+              <span class="badge">TikTok Only</span>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <div>
+                <label class="text-sm font-semibold title">Pixel IDs</label>
+                <textarea id="pixelIds" class="textarea mt-2 h-36 mono" placeholder="每行一个 Pixel ID&#10;例如：C1234567890"></textarea>
+                <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <button id="btnStartInline" class="btn btn-dark w-full">开始激活</button>
+                  <button id="btnQuickTestInline" class="btn btn-light w-full">快速测试</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-sm font-semibold title">激活链接</label>
+                <textarea id="activeLinks" class="textarea mt-2 h-36 mono" placeholder="每行一个链接&#10;例如：https://example.com/page"></textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+              <div>
+                <label class="text-sm font-semibold title">批量上传</label>
+                <label class="btn btn-light mt-2 w-full cursor-pointer">
+                  <input id="fileUpload" type="file" accept=".txt,.csv" class="hidden" />
+                  上传 txt / csv
+                </label>
+              </div>
+              <div class="flex items-end">
+                <div class="w-full">
+                  <label class="text-sm font-semibold title">自动识别 Pixel ID</label>
+                  <div class="flex items-center gap-3 mt-3">
+                    <div id="switchDetect" class="switch on"></div>
+                    <span class="sub text-sm">从链接 / 文本中提取 Pixel ID</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-end">
+                <div class="w-full">
+                  <label class="text-sm font-semibold title">并行处理</label>
+                  <div class="flex items-center gap-3 mt-3">
+                    <div id="switchParallel" class="switch on"></div>
+                    <span class="sub text-sm">多 Pixel 同时处理</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Events -->
+          <section id="events" class="panel p-5 md:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold title">事件设置</h2>
+                <p class="text-sm sub mt-1">只显示 TikTok 标准事件。支持全选、单选、全局次数与全局延迟。</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold title">
+                  <input id="selectAllEvents" type="checkbox" class="w-4 h-4" checked />
+                  全选事件
+                </label>
+                <span id="eventCountBadge" class="badge">已选 0 / 0</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div>
+                <label class="text-sm font-semibold title">全局激活次数</label>
+                <input id="globalTimes" type="number" min="1" value="3" class="input mt-2" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold title">最小延迟 (ms)</label>
+                <input id="minDelay" type="number" min="0" value="800" class="input mt-2" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold title">最大延迟 (ms)</label>
+                <input id="maxDelay" type="number" min="0" value="1800" class="input mt-2" />
+              </div>
+            </div>
+
+            <div id="eventGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Control -->
+          <section id="control" class="panel p-5 md:p-6">
+            <div class="mb-4">
+              <h2 class="text-lg font-extrabold title">执行控制</h2>
+              <p class="text-sm sub mt-1">开始、暂停、重置、快速测试和运行状态。</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btnStart" class="btn btn-dark">开始激活</button>
+              <button id="btnPause" class="btn btn-light">暂停</button>
+              <button id="btnReset" class="btn btn-light">重置</button>
+              <button id="btnSelfTest" class="btn btn-light">Quick Test</button>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="panel p-4 soft">
+                <div class="text-sm font-bold title mb-2">当前状态</div>
+                <div class="flex items-center gap-2"><span id="runDot" class="status-dot ready"></span><span id="runText" class="font-semibold">Ready</span></div>
+              </div>
+              <div class="panel p-4 soft">
+                <div class="text-sm font-bold title mb-2">预计发送</div>
+                <div id="estimatedSend" class="text-2xl font-extrabold text-slate-900">0</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Logs -->
+          <section id="logs" class="panel p-5 md:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold title">实时日志</h2>
+                <p class="text-sm sub mt-1">记录识别、测试、发送和状态变化。</p>
+              </div>
+              <button id="btnClearLogs" class="btn btn-light">清空日志</button>
+            </div>
+            <pre id="logBox" class="rounded-2xl bg-slate-950 text-slate-200 p-4 text-xs leading-6 overflow-auto h-[340px] mono"></pre>
+          </section>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section id="history" class="panel p-5 md:p-6">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold title">历史记录</h2>
+            <p class="text-sm sub mt-1">保留最近执行记录，方便你回看哪次发送了哪些事件。</p>
+          </div>
+          <button id="btnSeedHistory" class="btn btn-light">生成示例记录</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>Pixel 数</th>
+                <th>事件数</th>
+                <th>总发送</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="5" class="sub">暂时没有记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TIKTOK_EVENTS = [
+      { code: 'PageView', name: 'Page View', desc: '页面浏览' },
+      { code: 'ViewContent', name: 'View Content', desc: '内容浏览' },
+      { code: 'Search', name: 'Search', desc: '站内搜索' },
+      { code: 'AddToCart', name: 'Add To Cart', desc: '加入购物车' },
+      { code: 'InitiateCheckout', name: 'Initiate Checkout', desc: '开始结账' },
+      { code: 'AddPaymentInfo', name: 'Add Payment Info', desc: '填写支付信息' },
+      { code: 'CompletePayment', name: 'Complete Payment', desc: '完成支付' },
+      { code: 'Purchase', name: 'Purchase', desc: '付费/购买' },
+      { code: 'PlaceAnOrder', name: 'Place An Order', desc: '提交订单' },
+      { code: 'CompleteRegistration', name: 'Complete Registration', desc: '完成注册' },
+      { code: 'Subscribe', name: 'Subscribe', desc: '订阅/关注' },
+      { code: 'StartTrial', name: 'Start Trial', desc: '开始试用' },
+      { code: 'Contact', name: 'Contact', desc: '联系/咨询' },
+      { code: 'SubmitForm', name: 'Submit Form', desc: '提交表单' },
+      { code: 'ClickButton', name: 'Click Button', desc: '按钮点击' },
+      { code: 'CustomizeProduct', name: 'Customize Product', desc: '自定义产品' },
+      { code: 'Donate', name: 'Donate', desc: '捐赠' },
+      { code: 'Download', name: 'Download', desc: '下载' }
+    ];
+
+    const state = {
+      detectPixel: true,
+      parallel: true,
+      selectedEvents: TIKTOK_EVENTS.map(e => e.code),
+      paused: false,
+      running: false,
+      sent: 0,
+      success: 0,
+      activePixels: 0,
+      history: []
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const nice = (v) => Math.max(0, Number(v) || 0);
+
+    function log(msg){
+      const box = $('#logBox');
+      const time = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      box.textContent += `[${time}] ${msg}\n`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function setRunStatus(type, text){
+      const runDot = $('#runDot');
+      const runText = $('#runText');
+      const globalDot = $('#globalStatusDot');
+      const globalText = $('#globalStatusText');
+      runDot.className = 'status-dot';
+      globalDot.className = 'status-dot';
+      if(type === 'running'){ runDot.classList.add('running'); globalDot.classList.add('running'); }
+      else if(type === 'done'){ runDot.classList.add('done'); globalDot.classList.add('done'); }
+      else { runDot.classList.add('ready'); globalDot.classList.add('ready'); }
+      runText.textContent = text;
+      globalText.textContent = text;
+    }
+
+    function getPixelList(){
+      const raw = ($('#pixelIds').value || '').split(/\n|,|\s+/).map(v => v.trim()).filter(Boolean);
+      if(!state.detectPixel) return [...new Set(raw)];
+      const links = ($('#activeLinks').value || '').split(/\n/).map(v => v.trim()).filter(Boolean);
+      const found = [];
+      const re = /[A-Z0-9]{8,}/g;
+      [...raw, ...links].forEach(line => {
+        const matches = line.match(re);
+        if(matches) found.push(...matches);
+      });
+      return [...new Set(found.length ? found : raw)];
+    }
+
+    function renderStats(){
+      const pixels = getPixelList();
+      $('#statPixels').textContent = pixels.length;
+      $('#statActive').textContent = state.activePixels;
+      $('#statSent').textContent = state.sent;
+      const totalTry = state.sent || 0;
+      const rate = totalTry ? Math.round((state.success / totalTry) * 100) : 0;
+      $('#statRate').textContent = `${rate}%`;
+      $('#estimatedSend').textContent = pixels.length * state.selectedEvents.length * Math.max(1, nice($('#globalTimes').value || 1));
+    }
+
+    function renderEvents(){
+      const grid = $('#eventGrid');
+      grid.innerHTML = '';
+      TIKTOK_EVENTS.forEach(event => {
+        const checked = state.selectedEvents.includes(event.code);
+        const div = document.createElement('label');
+        div.className = `event-card panel p-4 cursor-pointer ${checked ? 'active' : ''}`;
+        div.innerHTML = `
+          <div class="flex items-start gap-3">
+            <input type="checkbox" class="mt-1 w-4 h-4" data-event="${event.code}" ${checked ? 'checked' : ''}>
+            <div>
+              <div class="font-bold title">${event.name}</div>
+              <div class="text-xs sub mt-1">${event.desc}</div>
+              <div class="text-[11px] mt-2 text-slate-400 mono">${event.code}</div>
+            </div>
+          </div>`;
+        grid.appendChild(div);
+      });
+      $('#eventCountBadge').textContent = `已选 ${state.selectedEvents.length} / ${TIKTOK_EVENTS.length}`;
+      $('#selectAllEvents').checked = state.selectedEvents.length === TIKTOK_EVENTS.length;
+      renderStats();
+    }
+
+    function renderHistory(){
+      const tbody = $('#historyBody');
+      if(!state.history.length){
+        tbody.innerHTML = '<tr><td colspan="5" class="sub">暂时没有记录</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.history.map(item => `
+        <tr>
+          <td>${item.time}</td>
+          <td>${item.pixels}</td>
+          <td>${item.events}</td>
+          <td>${item.sent}</td>
+          <td>${item.status}</td>
+        </tr>`).join('');
+    }
+
+    function addHistory(status='Complete'){
+      state.history.unshift({
+        time: new Date().toISOString().replace('T', ' ').slice(0, 19),
+        pixels: getPixelList().length,
+        events: state.selectedEvents.length,
+        sent: state.sent,
+        status
+      });
+      state.history = state.history.slice(0, 8);
+      renderHistory();
+    }
+
+    async function quickTest(){
+      const pixels = getPixelList();
+      log('开始 Quick Test...');
+      if(!pixels.length){ log('未检测到 Pixel ID。'); return; }
+      log(`识别到 ${pixels.length} 个 Pixel。`);
+      log(`当前已选 ${state.selectedEvents.length} 个 TikTok 事件。`);
+      log(`并行处理：${state.parallel ? '开启' : '关闭'}`);
+      log('Quick Test 完成。');
+    }
+
+    async function startActivation(){
+      const pixels = getPixelList();
+      const times = Math.max(1, nice($('#globalTimes').value || 1));
+      const minDelay = nice($('#minDelay').value || 0);
+      const maxDelay = Math.max(minDelay, nice($('#maxDelay').value || minDelay));
+
+      if(!pixels.length){ log('无法开始：请先输入 Pixel ID。'); return; }
+      if(!state.selectedEvents.length){ log('无法开始：请至少勾选一个事件。'); return; }
+
+      state.running = true;
+      state.paused = false;
+      state.sent = 0;
+      state.success = 0;
+      state.activePixels = 0;
+      setRunStatus('running', 'Running');
+      renderStats();
+      log('开始激活任务...');
+
+      const processPixel = async (pixel) => {
+        state.activePixels += 1;
+        renderStats();
+        log(`Pixel ${pixel} 开始执行。`);
+        for(const eventCode of state.selectedEvents){
+          for(let i=0; i<times; i++){
+            while(state.paused){ await new Promise(r => setTimeout(r, 200)); }
+            const d = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
+            await new Promise(r => setTimeout(r, d));
+            state.sent += 1;
+            state.success += 1;
+            log(`已发送：Pixel ${pixel} -> ${eventCode} (${i+1}/${times})`);
+            renderStats();
+          }
+        }
+        log(`Pixel ${pixel} 执行完成。`);
+      };
+
+      if(state.parallel){
+        await Promise.all(pixels.map(processPixel));
+      } else {
+        for(const pixel of pixels){ await processPixel(pixel); }
+      }
+
+      state.running = false;
+      state.activePixels = pixels.length;
+      setRunStatus('done', 'Complete');
+      addHistory('Complete');
+      renderStats();
+      log('全部任务执行完成。');
+    }
+
+    function resetAll(){
+      state.paused = false;
+      state.running = false;
+      state.sent = 0;
+      state.success = 0;
+      state.activePixels = 0;
+      $('#pixelIds').value = '';
+      $('#activeLinks').value = '';
+      $('#globalTimes').value = 3;
+      $('#minDelay').value = 800;
+      $('#maxDelay').value = 1800;
+      state.selectedEvents = TIKTOK_EVENTS.map(e => e.code);
+      setRunStatus('ready', 'Ready');
+      renderEvents();
+      renderStats();
+      log('已重置全部配置。');
+    }
+
+    function seedHistory(){
+      state.history = [
+        { time:'2026-04-21 10:20:31', pixels:12, events:8, sent:288, status:'Complete' },
+        { time:'2026-04-20 19:14:05', pixels:7, events:5, sent:105, status:'Complete' },
+        { time:'2026-04-20 15:42:19', pixels:4, events:3, sent:36, status:'Complete' }
+      ];
+      renderHistory();
+      log('已生成示例历史记录。');
+    }
+
+    function attach(){
+      $('#switchDetect').addEventListener('click', () => {
+        state.detectPixel = !state.detectPixel;
+        $('#switchDetect').classList.toggle('on', state.detectPixel);
+        renderStats();
+        log(`自动识别 Pixel ID：${state.detectPixel ? '开启' : '关闭'}`);
+      });
+      $('#switchParallel').addEventListener('click', () => {
+        state.parallel = !state.parallel;
+        $('#switchParallel').classList.toggle('on', state.parallel);
+        log(`并行处理：${state.parallel ? '开启' : '关闭'}`);
+      });
+      $('#pixelIds').addEventListener('input', renderStats);
+      $('#activeLinks').addEventListener('input', renderStats);
+      $('#globalTimes').addEventListener('input', renderStats);
+      $('#minDelay').addEventListener('input', renderStats);
+      $('#maxDelay').addEventListener('input', renderStats);
+
+      $('#eventGrid').addEventListener('change', (e) => {
+        const target = e.target;
+        if(target.matches('[data-event]')){
+          const code = target.getAttribute('data-event');
+          if(target.checked){
+            if(!state.selectedEvents.includes(code)) state.selectedEvents.push(code);
+          } else {
+            state.selectedEvents = state.selectedEvents.filter(v => v !== code);
+          }
+          renderEvents();
+        }
+      });
+
+      $('#selectAllEvents').addEventListener('change', (e) => {
+        state.selectedEvents = e.target.checked ? TIKTOK_EVENTS.map(v => v.code) : [];
+        renderEvents();
+      });
+
+      $('#btnStart').addEventListener('click', startActivation);
+      $('#btnStartInline').addEventListener('click', startActivation);
+      $('#btnStartTop').addEventListener('click', startActivation);
+      $('#btnQuickTest').addEventListener('click', quickTest);
+      $('#btnQuickTestInline').addEventListener('click', quickTest);
+      $('#btnSelfTest').addEventListener('click', quickTest);
+      $('#btnPause').addEventListener('click', () => {
+        state.paused = !state.paused;
+        $('#btnPause').textContent = state.paused ? '继续' : '暂停';
+        log(state.paused ? '任务已暂停。' : '任务已继续。');
+      });
+      $('#btnReset').addEventListener('click', resetAll);
+      $('#btnClearLogs').addEventListener('click', () => { $('#logBox').textContent = ''; });
+      $('#btnSeedHistory').addEventListener('click', seedHistory);
+      $('#fileUpload').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if(!file) return;
+        const text = await file.text();
+        $('#pixelIds').value = text;
+        renderStats();
+        log(`已导入文件：${file.name}`);
+      });
+    }
+
+    function init(){
+      $('#switchDetect').classList.add('on');
+      $('#switchParallel').classList.add('on');
+      setRunStatus('ready', 'Ready');
+      renderEvents();
+      renderHistory();
+      renderStats();
+      attach();
+      log('Thunder TikTok ADS Pro Dashboard 已就绪。');
+    }
+
+    init();
+  </script>
+</body>
+</html>

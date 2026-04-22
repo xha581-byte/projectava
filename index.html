@@ -3,113 +3,167 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TikTok Pixel 官方验证版最小测试页</title>
+  <title>TikTok Multi Pixel Activator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background:#f8fafc; }
-    .card { background:#fff; border:1px solid rgba(15,23,42,.08); border-radius:20px; box-shadow:0 10px 30px rgba(15,23,42,.05); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.1rem; border-radius:14px; font-weight:700; }
+    body { background: radial-gradient(circle at top, #20242f 0%, #111827 35%, #f3f4f6 35%, #f3f4f6 100%); }
+    .hero-card { background: rgba(0,0,0,.78); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .panel { background:#565656; border-radius:20px; box-shadow: 0 20px 40px rgba(0,0,0,.14); }
+    .card { background:#f3f4f6; border-radius:16px; }
+    .field { width:100%; border:1px solid #d1d5db; border-radius:12px; padding:.85rem 1rem; background:#fff; outline:none; }
+    .field:focus { border-color:#60a5fa; box-shadow:0 0 0 4px rgba(96,165,250,.12); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:14px; padding:.9rem 1.2rem; font-weight:700; transition:.18s ease; }
     .btn-dark { background:#0f172a; color:#fff; }
-    .btn-light { background:#fff; color:#0f172a; border:1px solid rgba(15,23,42,.08); }
-    .btn:disabled { opacity:.6; cursor:not-allowed; }
-    .input, .textarea { width:100%; border:1px solid rgba(15,23,42,.08); border-radius:14px; padding:.9rem 1rem; outline:none; }
-    .input:focus, .textarea:focus { box-shadow:0 0 0 4px rgba(148,163,184,.15); border-color:#94a3b8; }
+    .btn-dark:hover { background:#111c33; }
+    .btn-light { background:#fff; color:#111827; border:1px solid #d1d5db; }
+    .btn-light:hover { background:#f9fafb; }
+    .status-ok { background:#dff5df; color:#166534; }
+    .status-run { background:#fef3c7; color:#92400e; }
+    .stat-card { background:#fff; border-radius:14px; }
+    .tiny-label { font-size:.78rem; color:#6b7280; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .switch { width:46px; height:26px; background:#d1d5db; border-radius:999px; position:relative; cursor:pointer; flex-shrink:0; }
+    .switch::after { content:""; position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:999px; background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.18); transition:.18s ease; }
+    .switch.on { background:#22c55e; }
+    .switch.on::after { transform:translateX(20px); }
     .dot { width:10px; height:10px; border-radius:999px; display:inline-block; }
-    .gray { background:#94a3b8; }
-    .green { background:#10b981; }
-    .yellow { background:#f59e0b; }
-    .red { background:#ef4444; }
+    .dot-ready { background:#94a3b8; }
+    .dot-run { background:#f59e0b; }
+    .dot-ok { background:#22c55e; }
+    .dot-err { background:#ef4444; }
   </style>
 </head>
-<body class="min-h-screen text-slate-700">
-  <main class="max-w-4xl mx-auto px-4 py-8 md:py-12 space-y-6">
-    <section class="card p-6 md:p-8">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="text-xs px-3 py-1 rounded-full border bg-slate-50">TikTok Pixel</span>
-        <span class="text-xs px-3 py-1 rounded-full border bg-slate-50">官方验证用途</span>
-        <span class="text-xs px-3 py-1 rounded-full border bg-slate-50">Brazil / BRL</span>
+<body class="min-h-screen text-slate-800">
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-10 space-y-6">
+    <section class="hero-card rounded-[26px] px-6 py-8 md:px-10 md:py-10 text-white text-center">
+      <div class="text-4xl font-extrabold tracking-tight">
+        <span class="text-pink-500">TikTok</span> <span>Multi Pixel Activator</span>
       </div>
-      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800">TikTok Pixel 最小测试页</h1>
-      <p class="text-slate-500 mt-2">这个页面专门用来做 TikTok Events Manager 的 Test Events 验证，适合巴西市场投放前测试。流程很简单：填一个或多个 Pixel ID → 一键批量执行 → 去 TikTok Test Events 看有没有实时数据。</p>
+      <p class="mt-4 text-xl text-slate-100">Aktifkan beberapa Pixel TikTok sekaligus untuk event Purchase dan Register</p>
     </section>
 
-    <section class="card p-6 md:p-8 space-y-5">
-      <div>
-        <label class="block text-sm font-bold text-slate-700 mb-2">TikTok Pixel IDs（支持批量）</label>
-        <textarea id="pixelIds" class="textarea mono min-h-[140px]" placeholder="每行一个 Pixel ID&#10;例如：&#10;C123ABC456DEF789&#10;C987XYZ654QWE321"></textarea>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">Purchase value（默认 10）</label>
-          <input id="purchaseValue" class="input" type="number" min="0" step="0.01" value="10" />
+    <section class="panel p-5 md:p-7">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="stat-card p-5 text-center">
+          <div id="statPixels" class="text-4xl font-extrabold text-black">0</div>
+          <div class="mt-2 text-slate-500">Total Pixel</div>
         </div>
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">货币（Brazilian Real / BRL）</label>
-          <input id="currency" class="input" value="BRL" />
+        <div class="stat-card p-5 text-center">
+          <div id="statActive" class="text-4xl font-extrabold text-black">0</div>
+          <div class="mt-2 text-slate-500">Pixel Aktif</div>
         </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">每个 Pixel 触发次数</label>
-          <input id="repeatTimes" class="input" type="number" min="1" value="5" />
+        <div class="stat-card p-5 text-center">
+          <div id="statSent" class="text-4xl font-extrabold text-black">0</div>
+          <div class="mt-2 text-slate-500">Event Terkirim</div>
         </div>
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">最小延迟 (ms)</label>
-          <input id="minDelay" class="input" type="number" min="0" value="0" />
-        </div>
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-2">最大延迟 (ms)</label>
-          <input id="maxDelay" class="input" type="number" min="0" value="0" />
+        <div class="stat-card p-5 text-center">
+          <div id="statRate" class="text-4xl font-extrabold text-black">0%</div>
+          <div class="mt-2 text-slate-500">Tingkat Keberhasilan</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-3">
-        <button id="btnRunAll" class="btn btn-dark">一键批量测试巴西 Pixel 回传</button>
-        <button id="btnClear" class="btn btn-light">清空测试日志</button>
-      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <section class="card p-5 md:p-6">
+          <div class="text-3xl font-extrabold text-center mb-5">⚙️ Konfigurasi Pixel</div>
 
-      <div class="flex items-center gap-2 text-sm font-semibold">
-        <span id="statusDot" class="dot gray"></span>
-        <span id="statusText">等待巴西市场测试</span>
-      </div>
-    </section>
+          <div class="space-y-5">
+            <div>
+              <label class="block text-xl text-center mb-3">Pixel IDs (Pisahkan dengan koma)</label>
+              <textarea id="pixelIds" class="field mono min-h-[88px]" placeholder="D7JS6GBC77UC8LFKLQ7G, D8AAAAAA77UC8LFKLQ9Z"></textarea>
+            </div>
 
-    <section class="card p-6 md:p-8">
-      <div class="mb-4">
-        <h2 class="text-lg font-extrabold text-slate-800">执行内容</h2>
-        <p class="text-slate-500 text-sm mt-1">点击一次按钮后，每个 Pixel 会自动完成整套巴西市场测试流程：初始化 Pixel → PageView → ViewContent → AddToCart → Purchase（默认价值 10 BRL）。</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-slate-600">
-        <div class="rounded-2xl border p-4 bg-slate-50">1. 初始化 Pixel</div>
-        <div class="rounded-2xl border p-4 bg-slate-50">2. 发送 PageView</div>
-        <div class="rounded-2xl border p-4 bg-slate-50">3. 发送 ViewContent / AddToCart</div>
-        <div class="rounded-2xl border p-4 bg-slate-50">4. 发送 Purchase</div>
-      </div>
-    </section>
+            <div>
+              <label class="block text-xl text-center mb-3">Link Aktivasi (Satu per baris)</label>
+              <textarea id="activateLinks" class="field mono min-h-[88px]" placeholder="https://example.com/activate?id=12345\nhttps://example.com/activate?id=67890"></textarea>
+            </div>
 
-    <section class="card p-6 md:p-8">
-      <div class="mb-4">
-        <h2 class="text-lg font-extrabold text-slate-800">验证步骤</h2>
-        <ol class="text-sm text-slate-600 space-y-2 list-decimal pl-5">
-          <li>把这个页面部署到 GitHub Pages 或任何 HTTPS 网站。</li>
-          <li>打开 TikTok Events Manager → Test Events。</li>
-          <li>输入你的测试页 URL，按 TikTok 官方流程打开该页面。</li>
-          <li>在本页点击“一键批量测试巴西 Pixel 回传”。</li>
-          <li>回到 Test Events 看是否出现实时事件。</li>
-        </ol>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block tiny-label mb-2">Purchase Value</label>
+                <input id="purchaseValue" class="field" type="number" min="0" step="0.01" value="10" />
+              </div>
+              <div>
+                <label class="block tiny-label mb-2">Currency</label>
+                <input id="currency" class="field" value="BRL" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block tiny-label mb-2">重复次数</label>
+                <input id="repeatTimes" class="field" type="number" min="1" value="1" />
+              </div>
+              <div>
+                <label class="block tiny-label mb-2">最小延迟 (ms)</label>
+                <input id="minDelay" class="field" type="number" min="0" value="800" />
+              </div>
+              <div>
+                <label class="block tiny-label mb-2">最大延迟 (ms)</label>
+                <input id="maxDelay" class="field" type="number" min="0" value="1500" />
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold">Auto-detect Pixel ID dari Link</div>
+                  <div class="tiny-label">从链接和文本中自动识别 TikTok Pixel ID</div>
+                </div>
+                <div id="switchDetect" class="switch on" aria-label="auto detect"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold">Parallel Processing</div>
+                  <div class="tiny-label">多个 Pixel 同时执行</div>
+                </div>
+                <div id="switchParallel" class="switch on" aria-label="parallel"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <button id="btnActivate" class="btn btn-dark">🚀 Aktivasi Pixel</button>
+              <button id="btnQuickTest" class="btn btn-light">🧪 Quick Test</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card p-5 md:p-6">
+          <div class="text-3xl font-extrabold text-center mb-5">🕹️ Dashboard Aktivasi</div>
+
+          <div id="statusBox" class="rounded-2xl p-8 status-ok text-center mb-5">
+            <div class="text-7xl mb-3">✓</div>
+            <div id="statusTitle" class="text-5xl font-extrabold mb-4">Siap Digunakan</div>
+            <div id="statusDesc" class="text-2xl leading-snug">Masukkan Pixel dan link aktivasi, lalu jalankan proses untuk event Register dan Purchase.</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="tiny-label mb-2">状态</div>
+              <div class="flex items-center gap-2 text-lg font-bold"><span id="runDot" class="dot dot-ready"></span><span id="runText">Ready</span></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="tiny-label mb-2">预计发送</div>
+              <div id="estimatedTotal" class="text-3xl font-extrabold">0</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 text-sm leading-6 mono h-[320px] overflow-auto" id="logBox"></div>
+        </section>
       </div>
-      <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 text-xs leading-6 mono overflow-auto h-72" id="logBox"></div>
     </section>
   </main>
 
   <script>
     const $ = (sel) => document.querySelector(sel);
-    let pixelInitialized = false;
-    let currentPixelId = '';
-    let running = false;
+
+    const state = {
+      autoDetect: true,
+      parallel: true,
+      running: false,
+      sent: 0,
+      success: 0,
+      active: 0
+    };
 
     function log(msg){
       const time = new Date().toISOString().replace('T',' ').slice(0,19);
@@ -118,47 +172,84 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function setStatus(type, text){
-      const dot = $('#statusDot');
+    function setRunState(type, text){
+      const dot = $('#runDot');
       dot.className = 'dot';
-      if(type === 'success') dot.classList.add('green');
-      else if(type === 'loading') dot.classList.add('yellow');
-      else if(type === 'error') dot.classList.add('red');
-      else dot.classList.add('gray');
-      $('#statusText').textContent = text;
+      if(type === 'running') dot.classList.add('dot-run');
+      else if(type === 'success') dot.classList.add('dot-ok');
+      else if(type === 'error') dot.classList.add('dot-err');
+      else dot.classList.add('dot-ready');
+      $('#runText').textContent = text;
+
+      const box = $('#statusBox');
+      const title = $('#statusTitle');
+      const desc = $('#statusDesc');
+      if(type === 'running'){
+        box.className = 'rounded-2xl p-8 status-run text-center mb-5';
+        title.textContent = 'Sedang Aktivasi';
+        desc.textContent = 'Sistem sedang memproses event Register dan Purchase pada semua Pixel.';
+      } else if(type === 'success'){
+        box.className = 'rounded-2xl p-8 status-ok text-center mb-5';
+        title.textContent = 'Aktivasi Berhasil!';
+        desc.textContent = 'Event Register dan Purchase telah berhasil diaktifkan pada semua Pixel.';
+      } else if(type === 'error'){
+        box.className = 'rounded-2xl p-8 text-center mb-5';
+        box.style.background = '#fee2e2';
+        box.style.color = '#991b1b';
+        title.textContent = 'Aktivasi Gagal';
+        desc.textContent = 'Periksa Pixel ID, link aktivasi, atau pemuatan script TikTok.';
+      } else {
+        box.className = 'rounded-2xl p-8 status-ok text-center mb-5';
+        title.textContent = 'Siap Digunakan';
+        desc.textContent = 'Masukkan Pixel dan link aktivasi, lalu jalankan proses untuk event Register dan Purchase.';
+      }
     }
 
-    function getPixelList(){
-      return ($('#pixelIds').value || '')
-        .split(/\n|,|\s+/)
-        .map(v => v.trim())
-        .filter(Boolean);
+    function getPixels(){
+      const raw = ($('#pixelIds').value || '').split(/[\n,]+/).map(v => v.trim()).filter(Boolean);
+      if(!state.autoDetect) return [...new Set(raw)];
+      const links = ($('#activateLinks').value || '').split(/\n+/).map(v => v.trim()).filter(Boolean);
+      const found = [];
+      const re = /[A-Z0-9]{8,}/g;
+      [...raw, ...links].forEach(line => {
+        const hits = line.match(re);
+        if(hits) found.push(...hits);
+      });
+      return [...new Set(found.length ? found : raw)];
     }
 
-    function delay(ms){
-      return new Promise(r => setTimeout(r, ms));
+    function getLinks(){
+      return ($('#activateLinks').value || '').split(/\n+/).map(v => v.trim()).filter(Boolean);
     }
 
-    function getRandomDelay(minDelay, maxDelay){
-      if (maxDelay <= minDelay) return minDelay;
-      return Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
+    function updateStats(){
+      const pixels = getPixels();
+      $('#statPixels').textContent = pixels.length;
+      $('#statActive').textContent = state.active;
+      $('#statSent').textContent = state.sent;
+      $('#statRate').textContent = state.sent ? `${Math.round((state.success / state.sent) * 100)}%` : '0%';
+      const repeat = Math.max(1, Number($('#repeatTimes').value || 1));
+      $('#estimatedTotal').textContent = pixels.length * repeat * 2;
     }
+
+    function delay(ms){ return new Promise(r => setTimeout(r, ms)); }
+    function rand(min, max){ if(max <= min) return min; return Math.floor(Math.random() * (max - min + 1)) + min; }
 
     function loadTikTokPixelScript(){
       return new Promise((resolve, reject) => {
-        if (window.ttq && typeof window.ttq.load === 'function') {
+        if(window.ttq && typeof window.ttq.load === 'function'){
           resolve();
           return;
         }
 
         const existing = document.querySelector('script[data-tiktok-pixel="true"]');
-        if (existing) {
+        if(existing){
           const done = () => {
-            if (window.ttq && typeof window.ttq.load === 'function') resolve();
-            else reject(new Error('TikTok Pixel script loaded but ttq unavailable'));
+            if(window.ttq && typeof window.ttq.load === 'function') resolve();
+            else reject(new Error('ttq unavailable after script load'));
           };
-          existing.addEventListener('load', done, { once: true });
-          existing.addEventListener('error', () => reject(new Error('TikTok Pixel script load failed')), { once: true });
+          existing.addEventListener('load', done, { once:true });
+          existing.addEventListener('error', () => reject(new Error('TikTok script load failed')), { once:true });
           setTimeout(done, 1200);
           return;
         }
@@ -193,132 +284,154 @@
           };
         })(window, document, 'ttq');
 
-        try {
-          window.ttq.load('TEMP_PIXEL_FOR_BOOT');
-        } catch (err) {
-          reject(err);
-          return;
-        }
+        try { window.ttq.load('TEMP_PIXEL_BOOT'); }
+        catch(err){ reject(err); return; }
 
         const script = document.querySelector('script[data-tiktok-pixel="true"]');
-        if (!script) {
-          reject(new Error('TikTok Pixel script tag not created'));
-          return;
-        }
-        script.addEventListener('load', () => resolve(), { once: true });
-        script.addEventListener('error', () => reject(new Error('TikTok Pixel script load failed')), { once: true });
+        if(!script){ reject(new Error('script tag not created')); return; }
+        script.addEventListener('load', () => resolve(), { once:true });
+        script.addEventListener('error', () => reject(new Error('TikTok script load failed')), { once:true });
       });
     }
 
-    async function initPixel(pixelId){
-      const id = (pixelId || '').trim();
-      if(!id){
-        setStatus('error', '缺少 Pixel ID');
-        log('初始化失败：请先输入 Pixel ID。');
-        return false;
-      }
+    async function activateOne(pixelId, links, repeat, minDelay, maxDelay, purchaseValue, currency){
+      log(`Memulai aktivasi untuk Pixel: ${pixelId}`);
+      await loadTikTokPixelScript();
+      if(!window.ttq || typeof window.ttq.load !== 'function') throw new Error('ttq unavailable');
+
+      window.ttq.load(pixelId);
       try {
-        log(`开始初始化 Pixel: ${id}`);
-        await loadTikTokPixelScript();
-        if (!window.ttq || typeof window.ttq.load !== 'function') {
-          throw new Error('ttq 不可用');
+        window.ttq.page();
+        state.sent += 1;
+        state.success += 1;
+        log(`PageView terkirim: ${pixelId}`);
+      } catch(err){
+        state.sent += 1;
+        log(`PageView gagal: ${pixelId} / ${err.message}`);
+      }
+      updateStats();
+
+      if(links.length){
+        log(`Link aktivasi tersedia ${links.length} 个，本版保留输入与日志，但不自动跳转链接。`);
+      }
+
+      for(let i = 0; i < repeat; i++){
+        await delay(rand(minDelay, maxDelay));
+        try {
+          window.ttq.track('CompleteRegistration');
+          state.success += 1;
+          log(`Register terkirim: ${pixelId} (${i + 1}/${repeat})`);
+        } catch(err){
+          log(`Register gagal: ${pixelId} / ${err.message}`);
         }
-        window.ttq.load(id);
-        currentPixelId = id;
-        pixelInitialized = true;
-        log(`TikTok Pixel 初始化成功：${id}`);
-        return true;
-      } catch (err) {
-        pixelInitialized = false;
-        currentPixelId = '';
-        log(`初始化失败：${id} / ${err.message}`);
-        return false;
+        state.sent += 1;
+        updateStats();
+
+        await delay(rand(minDelay, maxDelay));
+        try {
+          window.ttq.track('Purchase', { value: purchaseValue, currency });
+          state.success += 1;
+          log(`Purchase terkirim: ${pixelId} (${i + 1}/${repeat}) value=${purchaseValue} ${currency}`);
+        } catch(err){
+          log(`Purchase gagal: ${pixelId} / ${err.message}`);
+        }
+        state.sent += 1;
+        updateStats();
       }
+
+      log(`Selesai: ${pixelId}`);
     }
 
-    function ensureReady(){
-      if(!pixelInitialized || !window.ttq || !currentPixelId){
-        log('事件发送失败：Pixel 尚未初始化。');
-        return false;
-      }
-      return true;
-    }
-
-    function sendEvent(name, props = {}){
-      if(!ensureReady()) return false;
-      try {
-        window.ttq.track(name, props);
-        log(`已发送事件：${currentPixelId} -> ${name}${Object.keys(props).length ? ' ' + JSON.stringify(props) : ''}`);
-        return true;
-      } catch (err) {
-        log(`发送 ${name} 失败：${currentPixelId} / ${err.message}`);
-        return false;
-      }
-    }
-
-    async function runAll(){
-      if (running) return;
-      const pixels = getPixelList();
-      const value = Number($('#purchaseValue').value || 10);
-      const currency = ($('#currency').value || 'BRL').trim() || 'BRL';
-      const repeatTimes = Math.max(1, Number($('#repeatTimes').value || 1));
+    async function runActivation(){
+      if(state.running) return;
+      const pixels = getPixels();
+      const links = getLinks();
+      const repeat = Math.max(1, Number($('#repeatTimes').value || 1));
       const minDelay = Math.max(0, Number($('#minDelay').value || 0));
       const maxDelay = Math.max(minDelay, Number($('#maxDelay').value || minDelay));
+      const purchaseValue = Number($('#purchaseValue').value || 10);
+      const currency = ($('#currency').value || 'BRL').trim() || 'BRL';
 
       if(!pixels.length){
-        setStatus('error', '缺少 Pixel IDs');
-        log('执行失败：请至少输入一个 Pixel ID。');
+        setRunState('error', 'Error');
+        log('Tidak ada Pixel ID. Silakan isi Pixel ID terlebih dahulu.');
         return;
       }
 
-      running = true;
-      $('#btnRunAll').disabled = true;
-      setStatus('loading', '批量执行中');
-      log(`开始批量执行，共 ${pixels.length} 个 Pixel。`);
+      state.running = true;
+      state.sent = 0;
+      state.success = 0;
+      state.active = 0;
+      $('#btnActivate').disabled = true;
+      setRunState('running', 'Running');
+      updateStats();
+      log(`Mulai proses aktivasi. Total Pixel: ${pixels.length}`);
 
       try {
-        for (const pixelId of pixels) {
-          const ok = await initPixel(pixelId);
-          if (!ok) continue;
-
-          try {
-            window.ttq.page();
-            log(`已发送：${pixelId} -> page()`);
-          } catch (err) {
-            log(`page() 失败：${pixelId} / ${err.message}`);
-          }
-
-          for (let i = 0; i < repeatTimes; i++) {
-            sendEvent('PageView');
-            await delay(getRandomDelay(minDelay, maxDelay));
-            sendEvent('ViewContent', { content_type: 'product' });
-            await delay(getRandomDelay(minDelay, maxDelay));
-            sendEvent('AddToCart', { content_type: 'product' });
-            await delay(getRandomDelay(minDelay, maxDelay));
-            sendEvent('Purchase', { value, currency });
-            await delay(getRandomDelay(minDelay, maxDelay));
+        if(state.parallel){
+          await Promise.all(pixels.map(async (pixelId) => {
+            state.active += 1;
+            updateStats();
+            await activateOne(pixelId, links, repeat, minDelay, maxDelay, purchaseValue, currency);
+          }));
+        } else {
+          for(const pixelId of pixels){
+            state.active += 1;
+            updateStats();
+            await activateOne(pixelId, links, repeat, minDelay, maxDelay, purchaseValue, currency);
           }
         }
-
-        setStatus('success', '批量执行完成');
-        log('全部 Pixel 执行结束。请去 TikTok Events Manager → Test Events 查看实时数据。');
-      } catch (err) {
-        setStatus('error', '执行失败');
-        log(`执行异常：${err.message}`);
+        setRunState('success', 'Complete');
+        log('Semua proses aktivasi selesai.');
+      } catch(err){
+        setRunState('error', 'Error');
+        log(`Aktivasi gagal: ${err.message}`);
       } finally {
-        running = false;
-        $('#btnRunAll').disabled = false;
+        state.running = false;
+        $('#btnActivate').disabled = false;
+        updateStats();
       }
     }
 
-    $('#btnRunAll').addEventListener('click', runAll);
-    $('#btnClear').addEventListener('click', () => { $('#logBox').textContent = ''; log('日志已清空。'); });
+    async function quickTest(){
+      const pixels = getPixels();
+      const links = getLinks();
+      log(`Quick Test -> Pixel: ${pixels.length}, Link: ${links.length}, Auto-detect: ${state.autoDetect ? 'ON' : 'OFF'}, Parallel: ${state.parallel ? 'ON' : 'OFF'}`);
+      try {
+        await loadTikTokPixelScript();
+        log('TikTok script termuat dengan baik.');
+      } catch(err){
+        log(`TikTok script gagal dimuat: ${err.message}`);
+      }
+    }
 
-    console.assert(typeof getPixelList === 'function', 'getPixelList should exist');
-    console.assert(getRandomDelay(0, 0) === 0, 'zero delay should work');
-    console.assert(Array.isArray('A\nB,C D'.split(/\n|,|\s+/)), 'pixel split regex should work');
+    $('#switchDetect').addEventListener('click', () => {
+      state.autoDetect = !state.autoDetect;
+      $('#switchDetect').classList.toggle('on', state.autoDetect);
+      updateStats();
+      log(`Auto-detect ${state.autoDetect ? 'diaktifkan' : 'dimatikan'}.`);
+    });
 
-    log('页面已就绪。输入一个或多个 Pixel ID，然后点击“一键批量测试巴西 Pixel 回传”。');
+    $('#switchParallel').addEventListener('click', () => {
+      state.parallel = !state.parallel;
+      $('#switchParallel').classList.toggle('on', state.parallel);
+      log(`Parallel processing ${state.parallel ? 'aktif' : 'nonaktif'}.`);
+    });
+
+    $('#pixelIds').addEventListener('input', updateStats);
+    $('#activateLinks').addEventListener('input', updateStats);
+    $('#repeatTimes').addEventListener('input', updateStats);
+
+    $('#btnActivate').addEventListener('click', runActivation);
+    $('#btnQuickTest').addEventListener('click', quickTest);
+
+    console.assert(typeof getPixels === 'function', 'getPixels should exist');
+    console.assert(getPixels().length === 0, 'initial pixels should be empty');
+    console.assert(rand(0, 0) === 0, 'rand zero should work');
+
+    setRunState('ready', 'Ready');
+    updateStats();
+    log('TikTok Multi Pixel Activator 已就绪。按老站逻辑重做：支持多 Pixel、逗号分隔、链接输入、Register + Purchase。');
   </script>
 </body>
 </html>
